@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>嬬恋村キャベツ</title>
+    <!--IDごとの間隔-->
+    <!--ID-日付のヘッダーの間隔-->
+    <!--画像の最大ピクセルと枠設定-->
+  <style>
+    .id-group {
+      margin-bottom: 40px;
+    }
+    .date-group {
+      margin-bottom: 20px;
+    }
+    h2, h3 {
+      margin: 5px 0;
+    }
+    img {
+      max-width: 300px;
+      margin: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <h1>嬬恋村キャベツ</h1>
+    
+    <!--ID-->
+  {% if image_data %}
+    {% for id, dates in image_data.items() %}
+      <div class="id-group">
+        <h2>ID: {{ id }}</h2>
+          <!--日付-->
+        {% for date, urls in dates.items() %}
+          <div class="date-group">
+            <h3>{{ date }}</h3>
+              <!--画像URL-->
+            {% for url in urls %}
+              <img src="{{ url }}">
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+    <!--image_dataなし-->
+  {% else %}
+    <div>画像が見つかりませんでした。</div>
+  {% endif %}
+</body>
+</html>
